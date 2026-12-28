@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Quiz et flashcards de révision Bilan : 110 questions tirées du mémo de 32 pages.">
+<title>Révisions Bilan</title><meta name="claude:search" content="Quiz et flashcards de révision du bilan secouriste : 110 questions en 11 parties, entraînement, examen blanc, progression par thème. QCM de secourisme à faire sur téléphone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a single answer-sheet column; options are drawn as answer-grid ovals (A B C D). */
+:root{
+  --paper:#F3F5F8; --sheet:#FFFFFF; --ink:#15213A; --muted:#5A6479; --line:#D9DEE7; --soft:#EBEEF4;
+  --accent:#2445C9; --accent-fg:#FFFFFF; --mark:#F6D84A; --mark-ink:#15213A; --hlmark:#F6D84A;
+  --ok:#1D7F47; --ok-bg:#E2F3E9; --bad:#C2362C; --bad-bg:#FBE5E2;
+  --f-display:"Familjen Grotesk","Inter",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0E1420; --sheet:#161F31; --ink:#E6EAF2; --muted:#98A2B6; --line:#29344A; --soft:#1D2840;
+  --accent:#8CA2FF; --accent-fg:#0E1420; --mark:#E3C440; --mark-ink:#15213A; --hlmark:rgb(227 196 64 / .4);
+  --ok:#55C487; --ok-bg:#15301F; --bad:#F27E72; --bad-bg:#3B1D1A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0E1420; --sheet:#161F31; --ink:#E6EAF2; --muted:#98A2B6; --line:#29344A; --soft:#1D2840;
+  --accent:#8CA2FF; --accent-fg:#0E1420; --mark:#E3C440; --mark-ink:#15213A; --hlmark:rgb(227 196 64 / .4);
+  --ok:#55C487; --ok-bg:#15301F; --bad:#F27E72; --bad-bg:#3B1D1A; color-scheme:dark}
+
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+[hidden]{display:none!important}
+img{max-width:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px}
+.wrap{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.05;font-weight:700}
+h2{font-size:19px;font-weight:600}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+.eyebrow{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hl{background:linear-gradient(transparent 58%,var(--hlmark) 58%,var(--hlmark) 92%,transparent 92%);padding:0 .08em}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+
+/* header */
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+.top .lead{display:flex;flex-direction:column;gap:10px;min-width:0}
+.next{font-size:13.5px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.next b{color:var(--ink);font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mark);box-shadow:0 0 0 2px color-mix(in srgb,var(--mark) 35%,transparent)}
+
+section.block{display:flex;flex-direction:column;gap:12px}
+.block-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);font-size:13px;font-weight:500}
+.linkbtn:hover{text-decoration:underline}
+
+/* test cards */
+.tests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.tests{grid-template-columns:1fr}}
+.tcard{position:relative;text-align:left;background:var(--sheet);border:1.5px solid var(--line);border-radius:var(--r);padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px;min-width:0;transition:border-color .15s}
+.tcard[aria-pressed="true"]{border-color:var(--ink)}
+.tcard .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tcard h3{font-size:17px}
+.check{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--line);display:grid;place-items:center;flex:none}
+.tcard[aria-pressed="true"] .check{background:var(--ink);border-color:var(--ink)}
+.tcard[aria-pressed="true"] .check::after{content:"";width:9px;height:5px;border-left:2px solid var(--sheet);border-bottom:2px solid var(--sheet);transform:translateY(-1px) rotate(-45deg)}
+.tdate{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.tdate .soon{color:var(--ink);background:var(--mark);color:var(--mark-ink);padding:1px 6px;border-radius:4px;margin-left:4px}
+.tthemes{font-size:12.5px;color:var(--muted);line-height:1.4}
+.bar{height:5px;border-radius:3px;background:var(--soft);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--ok);border-radius:3px}
+.tmeta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--sheet);border-radius:999px;padding:6px 12px;font-size:13.5px;display:inline-flex;gap:7px;align-items:center}
+.chip small{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--sheet)}
+.chip[aria-pressed="true"] small{color:color-mix(in srgb,var(--sheet) 70%,transparent)}
+.chip:disabled{opacity:.4;cursor:not-allowed}
+
+.seg{display:inline-flex;background:var(--soft);border-radius:9px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:7px 14px;border-radius:7px;font-size:13.5px;font-weight:500;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--sheet);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0 / .12)}
+.opts-row{display:flex;flex-wrap:wrap;gap:20px 32px}
+.opts-row>div{display:flex;flex-direction:column;gap:8px}
+.hint{font-size:13px;color:var(--muted)}
+
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{border:0;border-radius:9px;padding:12px 20px;font-weight:600;font-size:15px;background:var(--accent);color:var(--accent-fg)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn{display:inline-block;cursor:pointer}
+.btn.ghost{background:var(--sheet);color:var(--ink);border:1.5px solid var(--line);padding:10.5px 18px}
+.btn.small{padding:8px 14px;font-size:13.5px}
+
+/* progress table */
+.prog{background:var(--sheet);border:1.5px solid var(--line);border-radius:var(--r);overflow-x:auto}
+.prog table{width:100%;border-collapse:collapse;font-size:13.5px}
+.prog th,.prog td{padding:9px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+.prog tr:last-child td{border-bottom:0}
+.prog th{font-weight:500;color:var(--muted);font-size:12px}
+.prog td.r,.prog th.r{text-align:right}
+.prog td .bar{width:90px;display:inline-block;vertical-align:middle}
+.prog .tlabel td{background:var(--soft);font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-block:6px}
+.foot{font-size:12.5px;color:var(--muted);line-height:1.55;max-width:65ch}
+
+/* confirm */
+.confirm{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--bad-bg);border-radius:9px;padding:10px 14px;font-size:13.5px}
+
+/* quiz */
+.qbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding-block:10px;display:flex;flex-direction:column;gap:10px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.qbar .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.qbar .stats{display:flex;gap:16px;font-size:13.5px;color:var(--muted);align-items:center;flex-wrap:wrap}
+.qbar .stats b{color:var(--ink);font-weight:600}
+.track{height:6px;background:var(--soft);border-radius:3px;overflow:hidden;display:flex}
+.track i{display:block;height:100%}
+.sheet{background:var(--sheet);border:1.5px solid var(--line);border-radius:14px;padding:22px clamp(16px,4vw,28px);display:flex;flex-direction:column;gap:20px}
+.qmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{font-size:12px;border-radius:6px;padding:3px 8px;background:var(--soft);color:var(--muted);font-weight:500}
+.tag.id{font-family:var(--f-mono);font-size:11px}
+.qtext{font-family:var(--f-display);font-size:clamp(20px,3.6vw,25px);font-weight:600;line-height:1.3;text-wrap:pretty}
+.answers{display:flex;flex-direction:column;gap:8px;list-style:none;margin:0;padding:0}
+.ans{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:none;border:1.5px solid var(--line);border-radius:10px;padding:11px 14px;font-size:16px;transition:border-color .12s,background .12s}
+.ans:hover:not(:disabled){border-color:var(--ink)}
+.ans:disabled{cursor:default}
+.oval{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-family:var(--f-mono);font-size:13px}
+.ans .txt{min-width:0;overflow-wrap:anywhere}
+.ans.sel{border-color:var(--ink);background:var(--soft)}
+.ans.sel .oval{background:var(--ink);color:var(--sheet)}
+.ans.ok{border-color:var(--ok);background:var(--ok-bg)}
+.ans.ok .oval{background:var(--ok);border-color:var(--ok);color:var(--sheet)}
+.ans.bad{border-color:var(--bad);background:var(--bad-bg)}
+.ans.bad .oval{background:var(--bad);border-color:var(--bad);color:var(--sheet)}
+.ans.dim{opacity:.55}
+.feedback{border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;font-size:14.5px}
+.feedback.ok{background:var(--ok-bg)} .feedback.bad{background:var(--bad-bg)}
+.feedback strong{font-weight:600}
+.feedback.ok strong{color:var(--ok)} .feedback.bad strong{color:var(--bad)}
+.feedback .src{font-size:12.5px;color:var(--muted)}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.kbd{font-family:var(--f-mono);font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--muted)}
+
+/* results */
+.score{display:flex;flex-wrap:wrap;gap:20px 36px;align-items:flex-end}
+.big{font-family:var(--f-display);font-size:clamp(52px,12vw,76px);font-weight:700;line-height:.9;letter-spacing:-.03em}
+.big small{font-size:.4em;color:var(--muted);font-weight:600;letter-spacing:0}
+.kv{display:flex;flex-direction:column;gap:2px}
+.kv span{font-size:12px;color:var(--muted)}
+.kv b{font-size:18px;font-weight:600}
+.verdict{font-size:15.5px;max-width:60ch}
+.themes-res{display:flex;flex-direction:column;gap:10px}
+.tres{display:grid;grid-template-columns:minmax(0,1fr) 120px 56px;gap:12px;align-items:center;font-size:14px}
+@media (max-width:480px){.tres{grid-template-columns:minmax(0,1fr) 70px 48px}}
+.tres .bar{height:8px}
+.tres .r{text-align:right}
+.mistakes{display:flex;flex-direction:column;gap:10px}
+.mk{background:var(--sheet);border:1.5px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.mk .q{font-weight:600;font-size:15px}
+.mk .line{display:flex;gap:8px;align-items:baseline}
+.mk .line b{font-family:var(--f-mono);font-size:11px;font-weight:500;min-width:72px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.mk .yours{color:var(--bad);text-decoration:line-through;text-decoration-thickness:1px}
+.mk .good{color:var(--ok);font-weight:600}
+.empty{background:var(--ok-bg);border-radius:var(--r);padding:16px;font-size:14.5px}
+
+.fc{perspective:1400px}
+.fc-inner{display:grid;transition:transform .45s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d;cursor:pointer;border-radius:14px}
+.fc.flipped .fc-inner{transform:rotateY(180deg)}
+.fc-face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--sheet);border:1.5px solid var(--line);border-radius:14px;padding:22px clamp(16px,4vw,28px);min-height:320px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.fc-back{transform:rotateY(180deg);border-color:var(--ink)}
+.fc-mid{margin-block:auto;display:flex;flex-direction:column;gap:10px;padding-block:12px}
+.fc-term{font-family:var(--f-display);font-size:clamp(28px,6.5vw,40px);font-weight:600;line-height:1.15;overflow-wrap:anywhere;text-wrap:balance}
+.fc-term.long{font-size:clamp(20px,3.8vw,26px);line-height:1.3}
+.fc-ctx{font-size:13.5px;color:var(--muted)}
+.fc-expl{font-size:14.5px}
+.fc-foot{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.fc-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.fc-grade{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.btn.again{background:var(--bad-bg);color:var(--bad);border:1.5px solid var(--bad)}
+.btn.knew{background:var(--ok-bg);color:var(--ok);border:1.5px solid var(--ok)}
+.btn .kbd{margin-left:8px;color:inherit;border-color:currentColor;opacity:.7}
+.hintline{font-size:14px;color:var(--muted)}
+.hintline b{color:var(--ink);font-weight:500}
+.progfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px}
+.sync{font-size:12.5px;color:var(--muted);display:inline-flex;gap:8px;align-items:center;max-width:60ch}
+.sync::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.sync-ok::before{background:var(--ok)}
+.sync-saving::before,.sync-connecting::before{background:var(--mark)}
+.sync-error::before,.sync-unreach::before{background:var(--bad)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:480px){body{font-size:14.5px}.ans{font-size:15px;padding:10px 12px}.hide-sm{display:none}}
+</style>
+
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script type="application/json" id="qdata">[{"t":0,"th":"4 regards","ty":"QCM","q":"Dans quel ordre se déroulent les 4 regards ?","o":["Détail, scène, menaces vitales, fonctions vitales","Scène, menaces vitales, fonctions vitales, détail","Menaces vitales, scène, détail, fonctions vitales","Scène, fonctions vitales, menaces vitales, détail"],"a":1,"e":"On va du global au détail et de ce qui tue vers le reste.","s":"Mémo p. 1 · RTN p. 65 à 72","id":"Q001"},{"t":0,"th":"4 regards","ty":"Mise en situation","q":"Tu arrives : la victime ne réagit pas et ne respire pas. Que fais-tu ?","o":["RCP et DAE tout de suite","PLS puis avis médical","Mesurer la Sat et la FC","Le 3e regard complet avant tout"],"a":0,"e":"Pas de réaction et respiration absente ou anormale : arrêt cardiaque.","s":"Mémo p. 1 · RTN p. 67","id":"Q002"},{"t":0,"th":"Détresses","ty":"QCM","q":"Quel signe oriente vers une détresse respiratoire ?","o":["Marbrures aux genoux","TRC à 4 secondes","Pupilles inégales","Refuse de s’allonger, peine à parler"],"a":3,"e":"Marbrures et TRC : circu. Pupilles : neuro.","s":"Mémo p. 1 · RTN p. 165","id":"Q003"},{"t":0,"th":"Détresses","ty":"QCM","q":"Quelles valeurs signent une détresse circulatoire chez l’adulte ?","o":["FC > 150 ou < 30, TA systolique < 70, TRC > 5 s","FC > 120 ou < 40, TA systolique < 90, TRC > 2 s","FC > 100 ou < 60, TA systolique < 110, TRC > 1 s","FC > 120 ou < 40, TA systolique < 120, TRC > 3 s"],"a":1,"e":"Chez l’hypertendu, une baisse de 30 % compte aussi.","s":"Mémo p. 1 · RTN p. 168","id":"Q004"},{"t":0,"th":"Détresses","ty":"QCM","q":"Dans quelle position installer une détresse circulatoire isolée ?","o":["Allongée à l’horizontale","Assise, jambes pendantes","Demi-assise","Allongée, jambes surélevées"],"a":0,"e":"Les RTN 2026 disent à l’horizontale. L’ancienne fiche papier parlait de jambes surélevées.","s":"Mémo p. 1 et 32 · RTN p. 170","id":"Q005"},{"t":0,"th":"Valeurs normales","ty":"QCM","q":"Quelle est la FR normale d’un adulte au repos ?","o":["20 à 30 par minute","12 à 20 par minute","8 à 12 par minute","16 à 30 par minute"],"a":1,"e":"20 à 30, c’est l’enfant.","s":"Mémo p. 2 · RTN p. 83","id":"Q006"},{"t":0,"th":"Valeurs normales","ty":"QCM","q":"Quelle est la FC normale d’un nourrisson ?","o":["40 à 60 par minute","100 à 160 par minute","70 à 140 par minute","60 à 100 par minute"],"a":1,"e":"60 à 100 : adulte. 70 à 140 : enfant.","s":"Mémo p. 2 · RTN p. 88","id":"Q007"},{"t":0,"th":"Valeurs normales","ty":"QCM","q":"Quelle Sat vise-t-on chez un insuffisant respiratoire chronique ?","o":["94 à 98 %","89 à 94 %","98 à 100 %","80 à 88 %"],"a":1,"e":"94 à 98 % est la cible générale sous O₂.","s":"Mémo p. 2 · RTN p. 113, Mémo Urgence","id":"Q008"},{"t":0,"th":"Interrogatoire","ty":"QCM","q":"Dans OPQRST, que veut dire le P ?","o":["Position de la victime","Passé médical","Pouls et TA","Provoqué par : ce qui déclenche, aggrave ou soulage"],"a":3,"e":"Le passé médical est le P de SAMPLE.","s":"Mémo p. 2 · fiche bilan V2","id":"Q009"},{"t":0,"th":"Interrogatoire","ty":"QCM","q":"À quelle fréquence reprendre les mesures en cas de détresse vitale ?","o":["Seulement avant le transport","Toutes les 10 à 15 minutes","Toutes les 5 minutes","Toutes les 30 minutes"],"a":2,"e":"10 à 15 minutes, c’est en l’absence de détresse.","s":"Mémo p. 2 · RTN p. 71","id":"Q010"},{"t":1,"th":"Respi et circu","ty":"QCM","q":"Sur combien de temps compte-t-on la FR et la FC ?","o":["1 minute","15 secondes, multipliées par 4","30 secondes, multipliées par 2","10 secondes, multipliées par 6"],"a":0,"e":"10 secondes, c’est le temps maximum pour chercher si la victime respire.","s":"Mémo p. 3 · RTN p. 82 et 86","id":"Q011"},{"t":1,"th":"Respi et circu","ty":"QCM","q":"Dans quelle situation la Sat est-elle faussement rassurante ?","o":["Intoxication au CO ou aux fumées","Embolie pulmonaire","Crise d’asthme","Fièvre"],"a":0,"e":"L’oxymètre confond le CO et l’oxygène : O₂ à 15 L/min quel que soit le chiffre.","s":"Mémo p. 3 et 20 · RTN p. 84","id":"Q012"},{"t":1,"th":"Respi et circu","ty":"QCM","q":"Comment mesure-t-on le TRC ?","o":["Presser le poignet 3 secondes, normal si < 2 s","Presser l’ongle 3 secondes, normal si < 2 s","Presser l’ongle 10 secondes, normal si < 4 s","Presser l’ongle 1 seconde, normal si < 5 s"],"a":1,"e":"L’ancienne fiche papier disait < 3 s.","s":"Mémo p. 3 · RTN p. 86","id":"Q013"},{"t":1,"th":"Tension","ty":"QCM","q":"Au stéthoscope, à quoi correspond la disparition du bruit ?","o":["À la pression moyenne","À la systolique","À une erreur de mesure","À la diastolique"],"a":3,"e":"Premier bruit : systolique. Disparition : diastolique.","s":"Mémo p. 3 · RTN p. 90","id":"Q014"},{"t":1,"th":"Tension","ty":"QCM","q":"À quelle vitesse dégonfler le brassard ?","o":["2 à 3 mmHg par seconde","1 mmHg toutes les 5 secondes","Le plus vite possible","10 mmHg par seconde"],"a":0,"e":"Trop vite, on rate le premier bruit.","s":"Mémo p. 3 · RTN p. 90","id":"Q015"},{"t":1,"th":"Tension","ty":"QCM","q":"En ambiance bruyante, tu prends la TA par palpation. Qu’obtiens-tu ?","o":["La systolique seulement","Seulement la FC","La diastolique seulement","Les deux valeurs"],"a":0,"e":"Le retour du pouls radial donne la systolique.","s":"Mémo p. 3 · RTN p. 91","id":"Q016"},{"t":1,"th":"Neuro","ty":"QCM","q":"Une victime ouvre les yeux à la demande, est confuse et obéit aux ordres. Son Glasgow ?","o":["13 (Y3 V4 M6)","12 (Y2 V4 M6)","11 (Y3 V3 M5)","14 (Y4 V4 M6)"],"a":0,"e":"À la demande = Y3, confuse = V4, obéit = M6 : 3 + 4 + 6 = 13.","s":"Mémo p. 4 · RTN p. 96","id":"Q017"},{"t":1,"th":"Neuro","ty":"QCM","q":"Au FAST, combien de signes anormaux suffisent pour le dire positif ?","o":["Les trois","Un seul","Un seul, mais s’il dure plus de 10 minutes","Deux"],"a":1,"e":"Un seul signe impose un avis immédiat, même s’il disparaît.","s":"Mémo p. 4 · RTN p. 187","id":"Q018"},{"t":1,"th":"Glycémie et examen","ty":"QCM","q":"Où piquer pour une glycémie ?","o":["Au centre de la pulpe de l’index","Sur le côté du bout du majeur, de l’annulaire ou de l’auriculaire","Sur le dos de la main","Sur le côté du pouce"],"a":1,"e":"Ni pouce ni index, et doigt lavé puis séché.","s":"Mémo p. 4 · RTN p. 99","id":"Q019"},{"t":1,"th":"Glycémie et examen","ty":"QCM","q":"Pendant l’examen de la tête aux pieds, quelle zone ne palpe-t-on jamais ?","o":["L’abdomen","Le bassin","La nuque","Le thorax"],"a":1,"e":"On regarde seulement : palper peut aggraver une hémorragie.","s":"Mémo p. 4 · RTN p. 104","id":"Q020"},{"t":2,"th":"Bilan oral","ty":"QCM","q":"Détresse vitale : quand transmettre ?","o":["Tout de suite, même avec un bilan incomplet","Après l’arrivée du chef de poste","Après deux séries de mesures","Après le bilan complet"],"a":0,"e":"On annonce la détresse, le bilan complet suit.","s":"Mémo p. 5 · RTN p. 72","id":"Q021"},{"t":2,"th":"Bilan oral","ty":"QCM","q":"Quelle phrase est correcte dans un bilan ?","o":["« Il fait un infarctus »","« Douleur bizarre, sûrement le stress »","« Douleur rétrosternale qui serre, 6 sur 10, bras gauche »","« Il a l’air de faire une crise cardiaque »"],"a":2,"e":"On décrit des signes et des chiffres, pas de diagnostic.","s":"Mémo p. 5 et 6 · RTN p. 72","id":"Q022"},{"t":2,"th":"Bilan oral","ty":"QCM","q":"Avant de dire « pas de détresse vitale », que faut-il avoir contrôlé ?","o":["Les fonctions respiratoire, circulatoire et neurologique","La Sat seulement","Les antécédents et les allergies","L’identité et l’âge"],"a":0,"e":"Sinon l’annonce ne repose sur rien.","s":"Mémo p. 6 · RTN p. 68","id":"Q023"},{"t":2,"th":"Bilan oral","ty":"QCM","q":"Par quoi se termine une bonne transmission ?","o":["La liste des mesures","Le nom de l’équipier","Les antécédents","Ma demande, puis je répète les consignes reçues"],"a":3,"e":"Avis, renfort ou orientation, puis collationnement.","s":"Mémo p. 5 · RTN p. 72","id":"Q024"},{"t":2,"th":"Radio","ty":"QCM","q":"Volante Alpha appelle le PSA. Que dit-elle ?","o":["« Volante Alpha à PSA, tu me reçois ? »","« Volante Alpha de PSA, transmettez »","« PSA de Volante Alpha, parlez »","« PSA, ici Paul, parlez »"],"a":2,"e":"Destinataire d’abord, émetteur ensuite. Jamais de nom.","s":"Mémo p. 6 · Mémo Message Radio","id":"Q025"},{"t":2,"th":"Radio","ty":"Mise en situation","q":"Que faire après avoir reçu un message ?","o":["Le répéter en entier puis demander « est-ce correct ? »","Ne rien dire pour libérer la fréquence","Répondre « reçu »","Répondre « correct, terminé »"],"a":0,"e":"C’est le collationnement. Celui qui a appelé conclut.","s":"Mémo p. 6 · Mémo Message Radio","id":"Q026"},{"t":2,"th":"Radio","ty":"QCM","q":"Combien de temps attendre entre l’appui et la parole ?","o":["Rien, on parle aussitôt","10 secondes","5 secondes","2 secondes"],"a":3,"e":"Sinon le début du message est coupé.","s":"Mémo p. 6 · Radio Paris 13","id":"Q027"},{"t":2,"th":"Radio","ty":"QCM","q":"Quand utiliser « URGENT, URGENT, URGENT » ?","o":["Détresse vitale avec demande de moyens, ou équipe en danger","Dès qu’une victime a mal","Pour tout trauma","Quand la fréquence est occupée"],"a":0,"e":"Les autres gardent alors le silence radio.","s":"Mémo p. 6 · Radio Paris 13","id":"Q028"},{"t":2,"th":"ARGOS écrit","ty":"QCM","q":"Où écrire « elle a chuté en jouant et se plaint du genou » ?","o":["Signes particuliers","Circonstanciel","Antécédents","Gestes effectués"],"a":1,"e":"Le circonstanciel raconte l’avant, avec les mots de la victime.","s":"Mémo p. 6 · Bilan ARGOS","id":"Q029"},{"t":2,"th":"ARGOS écrit","ty":"QCM","q":"Que signifie « Sat 98 % AA » ?","o":["98 % après apport d’O₂","98 % en appareil automatique","98 % sous assistance","98 % en air ambiant"],"a":3,"e":"Il faut toujours préciser air ambiant ou sous O₂.","s":"Mémo p. 6 · Bilan ARGOS","id":"Q030"},{"t":3,"th":"Hémorragies","ty":"Mise en situation","q":"Le pansement compressif ne suffit pas sur un bras qui saigne. Que fais-tu ?","o":["Un troisième pansement par-dessus","Une poche de froid","Surélever le bras et attendre","Un garrot, avec l’heure notée"],"a":3,"e":"Garrot 5 à 7 cm au-dessus de la plaie.","s":"Mémo p. 7 · RTN p. 117 et 123","id":"Q031"},{"t":3,"th":"Hémorragies","ty":"QCM","q":"Saignement de nez : que faire ?","o":["Tête en avant, se moucher, comprimer 10 minutes","Allonger, mettre du coton","Comprimer 2 minutes et regarder","Tête en arrière, comprimer 10 minutes"],"a":0,"e":"Tête en arrière, le sang coule dans la gorge.","s":"Mémo p. 7 · RTN p. 119","id":"Q032"},{"t":3,"th":"Voies aériennes","ty":"Mise en situation","q":"Il tousse et parle après avoir avalé de travers. Que fais-tu ?","o":["1 à 5 claques dans le dos","Le faire boire","L’encourager à tousser","Des compressions abdominales"],"a":2,"e":"Obstruction partielle : les claques peuvent l’aggraver.","s":"Mémo p. 8 · RTN p. 129","id":"Q033"},{"t":3,"th":"Voies aériennes","ty":"QCM","q":"Obstruction totale chez une femme enceinte : après les claques, quelles compressions ?","o":["Thoraciques","Abdominales, plus douces","Abdominales","Aucune"],"a":0,"e":"Même chose pour le nourrisson, l’obèse et la personne alitée.","s":"Mémo p. 8 · RTN p. 129","id":"Q034"},{"t":3,"th":"Arrêt cardiaque","ty":"QCM","q":"Quel rythme de RCP chez l’enfant, en équipe ?","o":["15 compressions, 2 insufflations","3 compressions, 1 insufflation","15 compressions, 1 insufflation","30 compressions, 2 insufflations"],"a":0,"e":"30/2 : adulte. 3/1 : nouveau-né à la naissance.","s":"Mémo p. 8 · RTN p. 138","id":"Q035"},{"t":3,"th":"Arrêt cardiaque","ty":"Mise en situation","q":"Pouls présent mais FR à 4 chez un adulte : que fais-tu ?","o":["10 insufflations par minute","30 compressions pour 2 insufflations","O₂ au masque et surveillance","PLS"],"a":0,"e":"FR ≤ 6 avec pouls : on ventile, prêt à masser.","s":"Mémo p. 8 · RTN p. 139","id":"Q036"},{"t":3,"th":"Perte de connaissance","ty":"Mise en situation","q":"Elle ne réagit pas, respire, après une chute dans l’escalier. Position ?","o":["Demi-assise","PLS immédiate à un secouriste","PLS immédiate à deux secouristes","Sur le dos, tête tenue, voies aériennes libres"],"a":3,"e":"PLS à deux seulement sur avis médical.","s":"Mémo p. 9 · RTN p. 159","id":"Q037"},{"t":3,"th":"Perte de connaissance","ty":"QCM","q":"Quel bilan ajouter devant toute perte de connaissance ?","o":["Score de Malinas","Glycémie, température et TA","Recherche d’une perte des eaux","Mesure du poids"],"a":1,"e":"Une hypoglycémie est une cause fréquente et corrigeable.","s":"Mémo p. 9 · Mémo Urgence","id":"Q038"},{"t":3,"th":"Détresses en pratique","ty":"QCM","q":"FR 34, Sat 86 %, assis, tirage. Quel est le bon geste ?","o":["Le laisser assis et donner de l’O₂","Attendre une seconde mesure","L’allonger et surélever les jambes","Le mettre en PLS"],"a":0,"e":"On ne force jamais à s’allonger.","s":"Mémo p. 9 · RTN p. 167","id":"Q039"},{"t":3,"th":"Détresses en pratique","ty":"QCM","q":"Pourquoi manipuler doucement une détresse circulatoire ?","o":["Risque d’arrêt cardiaque à la mobilisation","Risque de vomissement seulement","Pour préserver les preuves","Pour ne pas fausser la TA"],"a":0,"e":"Le relevage est un moment dangereux.","s":"Mémo p. 9 · RTN p. 170","id":"Q040"},{"t":4,"th":"Douleur thoracique","ty":"QCM","q":"Qu’est-ce qui distingue l’angor de l’infarctus ?","o":["L’infarctus n’arrive qu’à l’effort","L’infarctus ne donne jamais de nausées","L’angor irradie, pas l’infarctus","L’angor cède au repos ou au vasodilatateur"],"a":3,"e":"Mêmes signes, mais l’infarctus ne cède pas.","s":"Mémo p. 10 · Mémo Urgence","id":"Q041"},{"t":4,"th":"Douleur thoracique","ty":"QCM","q":"Homme de 60 ans, douleur qui serre à l’effort, angor connu. Qui donne le Natispray ?","o":["On emprunte celui d’un ami","Personne, c’est interdit","Je le lui administre d’office","Il prend son traitement prescrit, on l’aide"],"a":3,"e":"Aide à la prise du traitement prescrit, à sa demande ou sur avis.","s":"Mémo p. 10 · RTN p. 180","id":"Q042"},{"t":4,"th":"Douleur thoracique","ty":"QCM","q":"Pourquoi prendre la TA aux deux bras ?","o":["Un écart > 20 mmHg oriente vers une crise d’angoisse","Pour faire une moyenne","Pour vérifier le brassard","Un écart > 20 mmHg oriente vers une dissection aortique"],"a":3,"e":"On note gauche et droite.","s":"Mémo p. 10 et 12 · Mémo Urgence","id":"Q043"},{"t":4,"th":"Douleur thoracique","ty":"QCM","q":"Douleur thoracique, Sat 98 %, pas de détresse. Et l’O₂ ?","o":["Pas d’O₂ d’office","O₂ à 6 L/min systématique","O₂ à 15 L/min systématique","O₂ seulement si TA élevée"],"a":0,"e":"On le donne si Sat < 94 % ou en cas de détresse.","s":"Mémo p. 10 · RTN p. 113","id":"Q044"},{"t":4,"th":"Embolie et cœur","ty":"Mise en situation","q":"Point de côté, essoufflement, Sat 90 %, vol long-courrier il y a 2 jours. À quoi penser ?","o":["Embolie pulmonaire","Angor","Dissection aortique","Crise d’angoisse"],"a":0,"e":"Sat basse et immobilisation. Chercher un mollet douloureux.","s":"Mémo p. 11 · Mémo spé","id":"Q045"},{"t":4,"th":"Embolie et cœur","ty":"Mise en situation","q":"Douleur atroce, sans effort, qui migre vers le dos. À quoi penser ?","o":["Angor","Œdème aigu du poumon","Asthme","Dissection aortique"],"a":3,"e":"Transmettre les deux TA tout de suite.","s":"Mémo p. 12 · Mémo Urgence","id":"Q046"},{"t":4,"th":"Embolie et cœur","ty":"QCM","q":"Quelle position pour un OAP sans détresse circulatoire ?","o":["Allongé, jambes fléchies","PLS","Allongé à plat","Assis, jambes pendantes"],"a":3,"e":"S’il y a une détresse circulatoire : demi-assis.","s":"Mémo p. 12 · Mémo spé","id":"Q047"},{"t":4,"th":"Asthme et allergie","ty":"QCM","q":"Quelle question marque la gravité d’un asthmatique ?","o":["« Avez-vous déjà été en réanimation pour ça ? »","« Avez-vous un mollet douloureux ? »","« Avez-vous mangé salé ? »","« Avez-vous un pacemaker ? »"],"a":0,"e":"Avec la date de la dernière crise et l’effet du traitement.","s":"Mémo p. 11 · Mémo spé","id":"Q048"},{"t":4,"th":"Asthme et allergie","ty":"Mise en situation","q":"Allergie grave, auto-injecteur fait, aucun mieux après 5 minutes. Que fais-tu ?","o":["Faire boire de l’eau","Une 2e injection est possible, avec un nouvel avis si possible","Jamais de 2e injection","Attendre 30 minutes"],"a":1,"e":"La même règle vaut si les signes reviennent.","s":"Mémo p. 11 · RTN p. 199","id":"Q049"},{"t":4,"th":"Asthme et allergie","ty":"QCM","q":"Quel signe fait craindre une atteinte des voies aériennes dans l’allergie ?","o":["La voix rauque","Une démangeaison des mains","Des plaques sur les bras","Le nez qui coule"],"a":0,"e":"Gonflement de la gorge : avis immédiat.","s":"Mémo p. 11 · RTN p. 198","id":"Q050"},{"t":5,"th":"Malaise","ty":"QCM","q":"Quelles mesures ajouter à FR, Sat, FC et TA devant un malaise ?","o":["Rien de plus","Glycémie, température et FAST","Score de Malinas","Mesure du périmètre crânien"],"a":1,"e":"C’est l’attendu de la fiche ARGOS.","s":"Mémo p. 13 · Bilan ARGOS","id":"Q051"},{"t":5,"th":"Malaise","ty":"QCM","q":"Elle sent venir un malaise vagal, debout dans une file. Quelle manœuvre l’aide le plus ?","o":["Respirer très vite","Boire un café","Sauter sur place","Croiser les jambes et contracter"],"a":3,"e":"Cela ne remplace pas le fait de s’allonger.","s":"Mémo p. 13 · RTN p. 183","id":"Q052"},{"t":5,"th":"Hypoglycémie","ty":"QCM","q":"À partir de quel seuil parle-t-on d’hypoglycémie ?","o":["< 0,8 g/L, soit 4,4 mmol/L","< 0,6 g/L, soit 3,3 mmol/L","< 0,4 g/L, soit 2,2 mmol/L","< 1,0 g/L, soit 5,5 mmol/L"],"a":1,"e":"0,6 g/L = 60 mg/dL.","s":"Mémo p. 14 · RTN p. 195","id":"Q053"},{"t":5,"th":"Hypoglycémie","ty":"Mise en situation","q":"Diabétique sans connaissance, gly 0,35 g/L. Que fais-tu ?","o":["Du sucre, puis recontrôle à 15 min","4 morceaux de sucre sous la langue","PLS, rien par la bouche, avis médical","Un jus de fruit à la paille"],"a":2,"e":"Le sucre par la bouche : seulement si elle est consciente et avale.","s":"Mémo p. 14 · RTN p. 197","id":"Q054"},{"t":5,"th":"AVC","ty":"QCM","q":"Quelle heure est essentielle à transmettre dans un AVC ?","o":["L’heure de début, ou la dernière fois vue normale","L’heure du dernier repas","L’heure de l’appel","L’heure de ton arrivée"],"a":0,"e":"Elle décide du traitement possible.","s":"Mémo p. 14 · RTN p. 187","id":"Q055"},{"t":5,"th":"AVC","ty":"Mise en situation","q":"Les signes du FAST ont disparu en 10 minutes. Que fais-tu ?","o":["Conseil de voir son médecin demain","Repos puis retour chez elle","Un nouveau FAST dans une heure","Avis médical immédiat, comme pour un AVC"],"a":3,"e":"C’est peut-être un AIT : même conduite.","s":"Mémo p. 14 · Mémo spé","id":"Q056"},{"t":5,"th":"AVC","ty":"QCM","q":"Quelle position d’attente pour un AVC conscient, sans vomissement ?","o":["Demi-assise","Allongée strictement à plat","Jambes surélevées","Assise"],"a":1,"e":"PLS si vomissements ou conscience altérée.","s":"Mémo p. 14 · RTN p. 189, Mémo spé","id":"Q057"},{"t":5,"th":"Convulsion et méningite","ty":"QCM","q":"Pendant les secousses, quel est le bon geste ?","o":["Tenir les bras et les jambes","Glisser un objet entre les dents","Protéger la tête et noter l’heure","La mettre en PLS pendant la crise"],"a":2,"e":"La PLS vient après, une fois les voies aériennes libérées.","s":"Mémo p. 15 · RTN p. 192","id":"Q058"},{"t":5,"th":"Convulsion et méningite","ty":"QCM","q":"Quand parle-t-on d’état de mal convulsif ?","o":["Crise > 10 min seulement","Crise > 5 min, ou crises sans récupération entre elles","Crise avec morsure de langue","Dès la première crise"],"a":1,"e":"Le Mémo Urgence 2023 disait 10 min, le Mémo spé 2026 dit 5.","s":"Mémo p. 15 et 32 · Mémo spé","id":"Q059"},{"t":5,"th":"Convulsion et méningite","ty":"QCM","q":"Fièvre, nuque raide, taches violettes. Comment tester les taches ?","o":["Les frotter à l’alcool","Appuyer : le purpura ne s’efface pas","Appuyer : le purpura s’efface","Les refroidir"],"a":1,"e":"On les entoure avec l’heure, masque et protection complète.","s":"Mémo p. 15 · Mémo spé","id":"Q060"},{"t":6,"th":"Ventre","ty":"QCM","q":"Femme de 25 ans, douleur du bas-ventre et malaise. Quelle question ne pas oublier ?","o":["Un voyage récent","Un allergène","La pointure des chaussures","Les dernières règles et une grossesse possible"],"a":3,"e":"Penser à la grossesse extra-utérine.","s":"Mémo p. 16 · Mémo spé","id":"Q061"},{"t":6,"th":"Ventre","ty":"QCM","q":"À quel moment survient surtout la grossesse extra-utérine ?","o":["2e trimestre","1er trimestre","Après l’accouchement","3e trimestre"],"a":1,"e":"Elle peut saigner sans que cela se voie.","s":"Mémo p. 16 · Mémo Urgence","id":"Q062"},{"t":6,"th":"Ventre","ty":"QCM","q":"Dans quelle position installer une GEU suspectée ?","o":["Debout","Sur le dos, jambes fléchies","Assise, penchée en avant","PLS droite"],"a":1,"e":"Avec une surveillance rapprochée de la TA et de la FC.","s":"Mémo p. 16 · Mémo Urgence","id":"Q063"},{"t":6,"th":"Fin de grossesse","ty":"Mise en situation","q":"35 semaines, TA 17/11, mouches devant les yeux. Que crains-tu ?","o":["Une hypoglycémie","Une éclampsie","Un malaise vagal","Une migraine banale"],"a":1,"e":"TA > 14/9 et troubles de la vision : contact urgent.","s":"Mémo p. 16 · Mémo Urgence","id":"Q064"},{"t":6,"th":"Fin de grossesse","ty":"QCM","q":"De quel côté allonger une femme en fin de grossesse ?","o":["Gauche","Sur le dos","Droit","Peu importe"],"a":0,"e":"Sur le dos, l’utérus comprime les gros vaisseaux.","s":"Mémo p. 17 · RTN p. 159 et 281","id":"Q065"},{"t":6,"th":"Accouchement","ty":"QCM","q":"Que montre une naissance imminente ?","o":["Tête visible ou besoin irrépressible de pousser","Perte des eaux seule","Contractions toutes les 20 minutes","Douleurs dans le dos"],"a":0,"e":"On accouche alors sur place, après avis.","s":"Mémo p. 17 · RTN p. 281","id":"Q066"},{"t":6,"th":"Accouchement","ty":"QCM","q":"3e accouchement, travail 4 h, contractions de 1 min toutes les 2 min, eaux perdues il y a 40 min. Malinas ?","o":["7","4","5","9"],"a":0,"e":"Parité 2 + travail 1 + durée 1 + intervalle 2 + eaux 1 = 7.","s":"Mémo p. 17 · Mémo Urgence","id":"Q067"},{"t":6,"th":"Accouchement","ty":"QCM","q":"La moitié de la tête est sortie. Que demandes-tu à la mère ?","o":["De se lever","De retenir le bébé","De pousser plus fort","D’arrêter de pousser"],"a":3,"e":"On freine la sortie de la main, sans jamais tirer.","s":"Mémo p. 17 · RTN p. 282","id":"Q068"},{"t":6,"th":"Nouveau-né","ty":"QCM","q":"Quand clamper le cordon si le bébé va bien ?","o":["Après la délivrance seulement","Jamais","Après au moins 1 minute","Dans les 10 secondes"],"a":2,"e":"Pendant ce temps : sécher, bonnet, contre la mère.","s":"Mémo p. 17 · RTN p. 283 à 286","id":"Q069"},{"t":6,"th":"Nouveau-né","ty":"Mise en situation","q":"Nouveau-né, FC < 60 malgré la ventilation. Que fais-tu ?","o":["RCP 30/2 avec DAE","RCP 3 compressions pour 1 insufflation, sans DAE","RCP 15/2 avec DAE","O₂ au masque seulement"],"a":1,"e":"Entre 60 et 100, on insuffle. Au-dessus, on surveille.","s":"Mémo p. 17 · RTN p. 283","id":"Q070"},{"t":7,"th":"Règles générales","ty":"Mise en situation","q":"Un ado a avalé des comprimés il y a 20 minutes. Que fais-tu ?","o":["Lui faire boire beaucoup d’eau","Le faire vomir","Lui donner du lait","Ni vomir ni boire, garder les boîtes, avis"],"a":3,"e":"Quoi, combien, quand, comment, pourquoi.","s":"Mémo p. 18 · RTN p. 303","id":"Q071"},{"t":7,"th":"Règles générales","ty":"QCM","q":"Que mesurer rapidement dans toute intoxication ?","o":["Glycémie et température","Uniquement la TA","La taille et le poids","Le score de Malinas"],"a":0,"e":"Avec la FR et la conscience.","s":"Mémo p. 18 · Mémo spé","id":"Q072"},{"t":7,"th":"Alcool et stimulants","ty":"QCM","q":"Quels diagnostics exclure devant un jeune « juste ivre » ?","o":["Angor, OAP, asthme","Aucun si ses amis confirment","Hypoglycémie, trauma crânien, AVC","Entorse, plaie, brûlure"],"a":2,"e":"L’alcool cache d’autres causes.","s":"Mémo p. 18 et 20 · Mémo Urgence","id":"Q073"},{"t":7,"th":"Alcool et stimulants","ty":"QCM","q":"Mydriase, agitation, FC 141 en festival. Quelle mesure ne pas oublier ?","o":["Le TRC du nez","Le périmètre du mollet","La taille","La température"],"a":3,"e":"Les stimulants font monter la température.","s":"Mémo p. 18 · Bilan ARGOS","id":"Q074"},{"t":7,"th":"Opiacés","ty":"QCM","q":"Quel trio évoque une overdose aux opiacés ?","o":["Agitation, mydriase, FC > 120","Sueurs, tremblements, faim","Fièvre, raideur, purpura","Conscience altérée, myosis, FR < 12"],"a":3,"e":"Pupilles en tête d’épingle et respiration lente.","s":"Mémo p. 19 · RTN p. 303","id":"Q075"},{"t":7,"th":"Opiacés","ty":"QCM","q":"Quand peut-on renouveler la naloxone nasale ?","o":["Après 30 minutes","Après 2 à 3 minutes sans amélioration","Après 30 secondes","Jamais"],"a":1,"e":"À partir de 14 ans. Et si FR < 6, on ventile.","s":"Mémo p. 19 · RTN p. 303","id":"Q076"},{"t":7,"th":"Opiacés","ty":"QCM","q":"Que chercher sur le corps ?","o":["Des piqûres de tique","Des bleus aux genoux","Des tatouages","Des patchs, à retirer"],"a":3,"e":"Aisselles et périnée, avec les traces de piqûre.","s":"Mémo p. 19 · Mémo spé","id":"Q077"},{"t":7,"th":"Substance à son insu","ty":"Mise en situation","q":"Deux bières et une somnolence brutale avec trou de mémoire. Que faire ?","o":["Ne pas la laisser seule, garder le verre, dire la suspicion","La laisser dormir seule","Jeter le verre","La confier à la première personne qui se propose"],"a":0,"e":"Et demander seul à seul si une agression est possible.","s":"Mémo p. 19 · DO-53-01","id":"Q078"},{"t":7,"th":"Gaz et caustiques","ty":"Mise en situation","q":"3 personnes ont mal à la tête près d’un brasero, Sat 99 %. Que fais-tu ?","o":["O₂ seulement si Sat < 94 %","Sortir, me protéger, O₂ à 15 L/min","Du paracétamol","Rien, la Sat est normale"],"a":1,"e":"CO : la Sat ment.","s":"Mémo p. 20 · RTN p. 304","id":"Q079"},{"t":7,"th":"Gaz et caustiques","ty":"Mise en situation","q":"Il a bu du déboucheur. Que fais-tu ?","o":["Du lait","De l’eau en quantité","Ni boire ni vomir, garder le produit","Le faire vomir"],"a":2,"e":"Le vomissement brûlerait une deuxième fois.","s":"Mémo p. 20 · RTN p. 204","id":"Q080"},{"t":8,"th":"Bilan trauma","ty":"QCM","q":"Après avoir posé une attelle, que faut-il faire ?","o":["Faire marcher","Donner à boire","Revérifier pouls, sensibilité, mobilité et couleur en aval","Retirer l’attelle après 5 minutes"],"a":2,"e":"Une attelle trop serrée gêne la circulation.","s":"Mémo p. 23 · RTN p. 223 à 233","id":"Q081"},{"t":8,"th":"Bilan trauma","ty":"QCM","q":"Avant la chute, quelle question change tout le bilan ?","o":["« Aimez-vous ce sport ? »","« Quelle est votre pointure ? »","« Avez-vous eu un malaise avant de tomber ? »","« Avez-vous un parapluie ? »"],"a":2,"e":"La chute peut être la conséquence d’un malaise.","s":"Mémo p. 21 · RTN p. 69","id":"Q082"},{"t":8,"th":"Tête et rachis","ty":"QCM","q":"Trauma crânien : quel signe impose un avis immédiat ?","o":["Une plaie superficielle seule","Une douleur à 1 sur 10","Une perte de connaissance","Une petite bosse"],"a":2,"e":"Comme un signe neuro, ou un enfant tombé de plus haut que sa taille.","s":"Mémo p. 22 · RTN p. 260","id":"Q083"},{"t":8,"th":"Tête et rachis","ty":"QCM","q":"70 ans, chute de 2 m sur la tête, aucun signe, réponses fiables. Immobiliser ?","o":["Non : aucun signe","Non : réponses fiables","Oui, seulement si le collier est posé","Oui : choc à haut risque et plus de 65 ans"],"a":3,"e":"D (tête > 1 m) avec E (> 65 ans).","s":"Mémo p. 21 · RTN p. 241","id":"Q084"},{"t":8,"th":"Tête et rachis","ty":"QCM","q":"30 ans, même chute, aucun signe, réponses fiables, aucun antécédent. Immobiliser ?","o":["Oui, toujours après 1 m","Oui, sur plan dur","Non","Oui, collier seul"],"a":2,"e":"Le haut risque seul ne suffit pas : il faut aussi l’âge ou un antécédent.","s":"Mémo p. 21 · RTN p. 241","id":"Q085"},{"t":8,"th":"Thorax, ventre, bassin","ty":"Mise en situation","q":"Plaie du thorax qui fait des bulles. Que fais-tu ?","o":["La laisser à l’air libre ou dispositif non occlusif","Un pansement étanche sur 4 côtés","Un pansement compressif","Retirer ce qui est planté"],"a":0,"e":"Position assise ou demi-assise.","s":"Mémo p. 21 · RTN p. 220","id":"Q086"},{"t":8,"th":"Thorax, ventre, bassin","ty":"Mise en situation","q":"Des anses intestinales sont visibles. Que fais-tu ?","o":["Un pansement sec et serré","L’asseoir","Les rentrer doucement","Champ stérile humidifié, jambes fléchies, ne rien rentrer"],"a":3,"e":"À jeun, couverte, avis médical.","s":"Mémo p. 22 · RTN p. 218","id":"Q087"},{"t":8,"th":"Plaies et brûlures","ty":"QCM","q":"Quand refroidir une brûlure thermique ?","o":["Si elle date de moins de 30 min, victime consciente, sans détresse","Toujours, même après 2 h","Seulement avec de la glace","Jamais si elle est grave"],"a":0,"e":"Et surface < 20 % (enfant < 10 %), 10 min au moins, 20 au mieux.","s":"Mémo p. 24 · RTN p. 203","id":"Q088"},{"t":8,"th":"Plaies et brûlures","ty":"QCM","q":"Que représente la paume de la victime, doigts compris ?","o":["0,1 %","9 %","5 %","1 % de sa surface corporelle"],"a":3,"e":"Une brûlure est grave dès que les cloques dépassent la moitié de cette paume.","s":"Mémo p. 24 · RTN p. 201","id":"Q089"},{"t":8,"th":"Plaies et brûlures","ty":"QCM","q":"Comment transporter un doigt sectionné ?","o":["Directement dans la glace","Dans un verre d’eau","Dans la poche de la victime","Dans un sac étanche, posé dans un second sac de glace"],"a":3,"e":"Jamais de contact direct avec la glace.","s":"Mémo p. 25 · RTN p. 216","id":"Q090"},{"t":9,"th":"Chaleur","ty":"QCM","q":"Coureur confus, 41,2 °C. Quel geste ?","o":["Le faire marcher à l’ombre","Une couverture isotherme","Lui faire boire 1 L d’eau","Immersion dans l’eau la plus froide possible, tête hors de l’eau"],"a":3,"e":"Avis sans délai, jusqu’à < 39 °C et disparition des signes neuro.","s":"Mémo p. 26 · RTN p. 291","id":"Q091"},{"t":9,"th":"Chaleur","ty":"QCM","q":"Qu’est-ce qui sépare le coup de chaleur de l’insolation ?","o":["La soif","Les crampes","La couleur de la peau seule","Des signes neuro et/ou plus de 40 °C"],"a":3,"e":"L’insolation reste ≤ 40 °C, conscience normale.","s":"Mémo p. 26 · RTN p. 289","id":"Q092"},{"t":9,"th":"Froid","ty":"Mise en situation","q":"Un hypotherme ne frissonne plus. Que penses-tu ?","o":["Il est simplement fatigué","Il va mieux","Il est réchauffé","Il s’aggrave : hypothermie modérée ou sévère"],"a":3,"e":"Les frissons sont un signe d’hypothermie légère.","s":"Mémo p. 26 · RTN p. 295","id":"Q093"},{"t":9,"th":"Froid","ty":"QCM","q":"ACR à 27 °C : combien de chocs au plus avant réchauffement ?","o":["0","1","3","Pas de limite"],"a":2,"e":"Règle valable sous 30 °C.","s":"Mémo p. 26 · RTN p. 297","id":"Q094"},{"t":9,"th":"Froid","ty":"QCM","q":"Que ne faut-il pas faire sur une gelure ?","o":["Couvrir","Sécher","Retirer la bague","Frictionner"],"a":3,"e":"Frotter abîme les tissus gelés.","s":"Mémo p. 26 · RTN p. 299","id":"Q095"},{"t":9,"th":"Eau","ty":"Mise en situation","q":"Noyé conscient, qui dit aller bien. Que fais-tu ?","o":["Sécher, couvrir, surveiller, avis médical","Le laisser rentrer","Des claques dans le dos pour vider l’eau","Des compressions abdominales"],"a":0,"e":"Pas de désobstruction : peu d’eau est inhalée.","s":"Mémo p. 27 · RTN p. 273","id":"Q096"},{"t":9,"th":"Eau","ty":"QCM","q":"Fourmillements des jambes 30 min après une plongée, Sat 98 %. O₂ ?","o":["Seulement s’il s’évanouit","Oui, 15 L/min quelle que soit la Sat","Non, la Sat est normale","Oui, 3 L/min"],"a":1,"e":"Et l’ordinateur de plongée part avec lui.","s":"Mémo p. 27 · RTN p. 276","id":"Q097"},{"t":9,"th":"Électricité et animaux","ty":"Mise en situation","q":"Électrisé, petite brûlure à la main, se sent bien. Que fais-tu ?","o":["Rien","Avis médical indispensable","Un pansement et il repart","Conseil de consulter si douleur"],"a":1,"e":"Les lésions internes ne se voient pas.","s":"Mémo p. 27 · RTN p. 270","id":"Q098"},{"t":9,"th":"Électricité et animaux","ty":"QCM","q":"Piqûre de méduse : avec quoi rincer ?","o":["Du vinaigre et de l’eau douce","De l’eau de mer","De l’alcool","De l’eau douce"],"a":1,"e":"L’eau douce fait éclater les cellules urticantes.","s":"Mémo p. 28 · RTN p. 307","id":"Q099"},{"t":9,"th":"Électricité et animaux","ty":"Mise en situation","q":"Morsure de serpent : que fais-tu ?","o":["Aspirer le venin","Poser un garrot serré","Allonger, immobiliser le membre, retirer les bagues","La faire marcher jusqu’au poste"],"a":2,"e":"Ni aspiration ni sérum.","s":"Mémo p. 28 · RTN p. 308","id":"Q100"},{"t":10,"th":"Crise et agitation","ty":"QCM","q":"Avant de retenir une crise d’angoisse, que faut-il écarter ?","o":["Rien si elle est jeune","Une entorse","Seulement la fièvre","Embolie, cause cardiaque, asthme, hypoglycémie"],"a":3,"e":"C’est toujours le dernier diagnostic.","s":"Mémo p. 29 · Mémo spé","id":"Q101"},{"t":10,"th":"Crise et agitation","ty":"Mise en situation","q":"Face à une personne sidérée après un accident, que fais-tu ?","o":["Lui faire raconter l’événement en détail","Des questions simples sur ici et maintenant","La laisser seule au calme","La secouer"],"a":1,"e":"Faire raconter peut entretenir la dissociation.","s":"Mémo p. 29 · RTN p. 330","id":"Q102"},{"t":10,"th":"Crise et agitation","ty":"QCM","q":"Homme agité et menaçant : combien de secouristes lui parlent ?","o":["Deux, à tour de rôle","Tous ensemble","Un seul","Personne"],"a":2,"e":"Distance, sortie dégagée, police si danger.","s":"Mémo p. 29 · RTN p. 331","id":"Q103"},{"t":10,"th":"Crise suicidaire","ty":"QCM","q":"Peut-on demander « pensez-vous à vous suicider ? » ?","o":["Oui, clairement","Non, cela donne l’idée","Seulement si un médecin est là","Seulement à la famille"],"a":0,"e":"Puis comment, où, quand : plus c’est précis, plus c’est urgent.","s":"Mémo p. 30 · RTN p. 336","id":"Q104"},{"t":10,"th":"Crise suicidaire","ty":"QCM","q":"Que ne faut-il jamais faire avec une personne suicidaire ?","o":["La laisser seule","L’écouter","Éloigner les médicaments","Proposer le transport"],"a":0,"e":"Présence constante, sans minimiser.","s":"Mémo p. 30 · DO-59-01","id":"Q105"},{"t":10,"th":"Violences","ty":"QCM","q":"Violences sexuelles, la victime ne veut pas porter plainte. Et la police ?","o":["On ne la demande pas","On attend 24 h","On la demande quand même, par la régulation","On demande à ses amis"],"a":2,"e":"Dans tous les cas, selon la procédure PCPS.","s":"Mémo p. 30 · DO-53-01","id":"Q106"},{"t":10,"th":"Violences","ty":"QCM","q":"Que conseiller à une victime de violences sexuelles ?","o":["De ne pas se laver","De s’allonger complètement","De jeter ses vêtements","De prendre une douche"],"a":0,"e":"Pour préserver les preuves. Position demi-assise.","s":"Mémo p. 30 · DO-53-01","id":"Q107"},{"t":10,"th":"Enfant","ty":"QCM","q":"À partir de quel âge utiliser un thermomètre tympanique ?","o":["Dès la naissance","18 mois","3 ans","3 mois"],"a":3,"e":"Et l’échelle des visages s’utilise dès 4 ans.","s":"Mémo p. 31 · RTN p. 101","id":"Q108"},{"t":10,"th":"Nombreuses victimes","ty":"QCM","q":"Consciente, sans détresse, ne peut pas marcher. Quelle couleur ?","o":["Rouge","Vert","Jaune","Noir"],"a":2,"e":"Rouge si PC qui respire, hémorragie ou détresse.","s":"Mémo p. 31 · RTN p. 375","id":"Q109"},{"t":10,"th":"Nombreuses victimes","ty":"QCM","q":"FR à 34 pendant le repérage : quelle couleur ?","o":["Rouge","Noir","Jaune","Vert"],"a":0,"e":"FR > 30 ou FC > 120 : détresse, donc rouge.","s":"Mémo p. 31 · RTN p. 375","id":"Q110"}]</script>
+<script>
+(function(){
+"use strict";
+const Q = JSON.parse(document.getElementById('qdata').textContent);
+const BY_ID = Object.fromEntries(Q.map(q=>[q.id,q]));
+const TESTS = [
+  {name:"Le bilan en 4 regards", date:"2026-12-29", label:"Partie 1"},
+  {name:"Les gestes du bilan", date:"2026-12-29", label:"Partie 2"},
+  {name:"Transmettre le bilan", date:"2026-12-29", label:"Partie 3"},
+  {name:"Les détresses vitales", date:"2026-12-29", label:"Partie 4"},
+  {name:"Cœur, poumons, allergie", date:"2026-12-29", label:"Partie 5"},
+  {name:"Malaises et neurologie", date:"2026-12-29", label:"Partie 6"},
+  {name:"Ventre, grossesse, accouchement", date:"2026-12-29", label:"Partie 7"},
+  {name:"Intoxications et soirées", date:"2026-12-29", label:"Partie 8"},
+  {name:"Les traumatismes", date:"2026-12-29", label:"Partie 9"},
+  {name:"Chaleur, froid, eau, électricité, animaux", date:"2026-12-29", label:"Partie 10"},
+  {name:"Psy, violences, nombreuses victimes", date:"2026-12-29", label:"Partie 11"}
+];
+const EXAM = "Manœuvre du 29 déc. · 19h30";
+const TYPES = ["QCM", "Mise en situation"];
+const TYPE_LABEL = {};
+const tyLabel = t => TYPE_LABEL[t] || t;
+const THEMES = TESTS.map(()=>[]);
+Q.forEach(q=>{ if(!THEMES[q.t].includes(q.th)) THEMES[q.t].push(q.th); });
+const LETTERS = 'ABCD';
+
+/* ---------- storage (per browser) ---------- */
+const KEY_P='bilan.progress.v1', KEY_S='bilan.setup.v1';
+function load(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+let progress = load(KEY_P,{});           // id -> {c,w,l} correct count, wrong count, last result (1/0)
+function record(id,ok){
+  const p = progress[id] || {c:0,w:0,l:0};
+  if(ok) p.c++; else p.w++;
+  p.l = ok?1:0; progress[id]=p; save(KEY_P,progress);
+  scheduleSync();
+}
+
+/* ---------- progress helpers ---------- */
+let resetAt = load('bilan.resetAt.v1', 0);
+let ioMsg = '';
+function exportProgress(){
+  const data = JSON.stringify({app:'revisions-bilan', v:1, exportedAt:new Date().toISOString(), p:progress, resetAt, s:setup});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([data],{type:'application/json'}));
+  a.download = 'progression-bilan-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+  ioMsg = 'Progression exportée dans tes téléchargements.'; renderSetup();
+}
+function importProgress(file){
+  const r = new FileReader();
+  r.onload = ()=>{
+    try{
+      const d = JSON.parse(r.result);
+      if(!d || d.app!=='revisions-bilan' || !d.p || typeof d.p!=='object') throw new Error('format');
+      progress = mergeProgress(progress, d.p); save(KEY_P, progress);
+      ioMsg = 'Progression importée : '+Object.keys(progress).length+' questions suivies.';
+    }catch(e){ ioMsg = 'Ce fichier n’est pas une sauvegarde de Révisions Bilan. Choisis un fichier « progression-bilan-….json ».'; }
+    renderSetup();
+  };
+  r.readAsText(file);
+}
+const sync = {state:'connecting', ref:null, writing:false, pending:false, timer:null};
+const SYNC_MSG = {
+  connecting:'Connexion à ta sauvegarde…',
+  ok:'Progression sauvegardée sur ton compte Claude, retrouvée sur tous tes appareils',
+  saving:'Sauvegarde en cours…',
+  error:'La dernière sauvegarde a échoué. Nouvel essai à ta prochaine réponse ; rien n’est perdu dans ce navigateur.',
+  unreach:'Sauvegarde du compte injoignable pour le moment. Ta progression reste dans ce navigateur ; recharge la page plus tard.',
+  off:'Progression enregistrée dans ce navigateur. Exporte-la en bas de page pour la garder ou la passer sur un autre appareil.'
+};
+function syncBadge(){ return h('span',{class:'sync sync-'+sync.state,id:'sync-status',role:'status'}, SYNC_MSG[sync.state]); }
+function setSync(s){ sync.state=s; const el=document.getElementById('sync-status'); if(el) el.replaceWith(syncBadge()); }
+function scheduleSync(){ if(!sync.ref) return; clearTimeout(sync.timer); sync.timer=setTimeout(flush,1200); }
+async function flush(){
+  if(!sync.ref) return;
+  clearTimeout(sync.timer); sync.timer=null;
+  if(sync.writing){ sync.pending=true; return; }
+  sync.writing=true; setSync('saving');
+  try{ await sync.ref.set({v:1, p:progress, resetAt, s:setup, savedAt:Date.now()}); setSync('ok'); }
+  catch(e){ setSync('error'); }
+  sync.writing=false;
+  if(sync.pending){ sync.pending=false; flush(); }
+}
+function validEntry(e){ return e && typeof e==='object' && Number.isFinite(e.c) && Number.isFinite(e.w); }
+function mergeProgress(local, cloud){
+  const out = {};
+  for(const id of new Set([...Object.keys(local), ...Object.keys(cloud)])){
+    if(!BY_ID[id]) continue;
+    const a = validEntry(local[id]) ? local[id] : null, b = validEntry(cloud[id]) ? cloud[id] : null;
+    if(!a) out[id]={c:b.c,w:b.w,l:b.l?1:0};
+    else if(!b) out[id]=a;
+    else out[id] = (a.c+a.w) > (b.c+b.w) ? a : {c:b.c,w:b.w,l:b.l?1:0};
+  }
+  return out;
+}
+async function initSync(){
+  if(!window.claude || typeof window.claude.use!=='function'){ setSync('off'); return; }
+  const [db,user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+  const uid = user ? await user.id() : null;
+  if(!db || !uid){ setSync('off'); return; }
+  let ref;
+  try{ ref = db.collection('data/users/'+uid).doc('bilan'); }catch(e){ setSync('off'); return; }
+  let snap;
+  try{
+    snap = await new Promise((res,rej)=>{ const t=setTimeout(()=>rej({code:'timeout'}),10000); ref.get().then(v=>{clearTimeout(t);res(v);}, e=>{clearTimeout(t);rej(e);}); });
+  }catch(e){ setSync('unreach'); return; }   // never write over a backup we could not read
+  sync.ref = ref;
+  const cloud = snap.exists ? (snap.data()||{}) : null;
+  if(cloud){
+    const cReset = Number(cloud.resetAt)||0;
+    let local = progress;
+    if(cReset > resetAt){ local = {}; resetAt = cReset; save('bilan.resetAt.v1', resetAt); }
+    const merged = mergeProgress(local, (cloud.p && typeof cloud.p==='object') ? cloud.p : {});
+    const changed = JSON.stringify(merged)!==JSON.stringify(progress);
+    const needsWrite = JSON.stringify(merged)!==JSON.stringify(cloud.p||{}) || resetAt>cReset;
+    progress = merged; save(KEY_P, progress);
+    if(cloud.s && typeof cloud.s==='object' && !load(KEY_S,null)){ Object.assign(setup, cloud.s); save(KEY_S,setup); }
+    if(changed && document.getElementById('start')) renderSetup();
+    if(needsWrite) flush(); else setSync('ok');
+  } else {
+    flush();   // first backup of this browser's progress
+  }
+}
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden' && sync.timer) flush(); });
+
+/* ---------- setup state ---------- */
+const defSetup = {tests:TESTS.map((_,i)=>i), themes:null, types:TYPES.slice(), count:20, mode:'train'};
+let setup = Object.assign({}, defSetup, load(KEY_S,{}));
+if(!Array.isArray(setup.tests)) setup.tests=TESTS.map((_,i)=>i);
+if(!Array.isArray(setup.themes)) setup.themes = THEMES.flat();
+if(!Array.isArray(setup.types)) setup.types = TYPES.slice();
+
+let quiz = null;      // active quiz
+let lastResult = null;
+let confirmReset = false, confirmQuit = false;
+let timerId = null;
+let deck = null;      // active flashcard session
+
+/* ---------- helpers ---------- */
+const app = document.getElementById('app');
+function h(tag, attrs, ...kids){
+  const el = document.createElement(tag);
+  if(attrs) for(const [k,v] of Object.entries(attrs)){
+    if(v==null || v===false) continue;
+    if(k==='class') el.className=v;
+    else if(k.startsWith('on')) el.addEventListener(k.slice(2),v);
+    else if(k==='html') el.innerHTML=v;
+    else el.setAttribute(k, v===true?'':v);
+  }
+  for(const kid of kids.flat()){ if(kid==null||kid===false) continue; el.append(kid.nodeType?kid:document.createTextNode(String(kid))); }
+  return el;
+}
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
+function pct(n,d){ return d?Math.round(100*n/d):0; }
+function fmtTime(s){ const m=Math.floor(s/60), r=s%60; return m+':'+String(r).padStart(2,'0'); }
+function testDate(t){ return new Date(TESTS[t].date+'T00:00:00'); }
+function daysUntil(t){ const d=testDate(t), n=new Date(); n.setHours(0,0,0,0); return Math.round((d-n)/864e5); }
+function mastery(ids){ let seen=0, ok=0; ids.forEach(id=>{const p=progress[id]; if(p){seen++; if(p.l) ok++;}}); return {seen, ok, total:ids.length}; }
+function idsWhere(f){ return Q.filter(f).map(q=>q.id); }
+function wrongIds(){ return Q.filter(q=>progress[q.id] && !progress[q.id].l).map(q=>q.id); }
+
+function pool(){
+  return Q.filter(q=> setup.tests.includes(q.t) && setup.themes.includes(q.th) && setup.types.includes(q.ty));
+}
+
+/* ---------- SETUP VIEW ---------- */
+function renderSetup(){
+  stopTimer(); deck=null;
+  app.replaceChildren();
+  const upcoming = TESTS.map((_,i)=>i).map(t=>({t,d:daysUntil(t)})).filter(x=>x.d>=0).sort((a,b)=>a.d-b.d)[0];
+  app.append(h('header',{class:'top'},
+    h('div',{class:'lead'},
+      h('span',{class:'eyebrow'}, Q.length+' questions · mémo de 32 pages · 11 parties'),
+      h('h1',null,'Révisions ', h('span',{class:'hl'},"Bilan")),
+    ),
+    upcoming ? h('p',{class:'next'}, h('span',{class:'dot'}), 'Épreuve : ', h('b',null,EXAM), upcoming.d===0?' — aujourd’hui':' — dans '+upcoming.d+' j') : null
+  ));
+
+  // tests
+  const tWrap = h('div',{class:'tests'});
+  TESTS.forEach((T,t)=>{
+    const ids = idsWhere(q=>q.t===t); const m = mastery(ids); const d = daysUntil(t);
+    const on = setup.tests.includes(t);
+    tWrap.append(h('button',{class:'tcard',id:'test-'+t,'aria-pressed':String(on),onclick:()=>{
+        setup.tests = on ? setup.tests.filter(x=>x!==t) : setup.tests.concat(t).sort();
+        THEMES[t].forEach(th=>{ if(!on && !setup.themes.includes(th)) setup.themes.push(th); });
+        persist(); renderSetup(); }},
+      h('div',{class:'row'}, h('h3',null,T.name), h('span',{class:'check','aria-hidden':'true'})),
+      h('div',{class:'tdate'}, T.label, d>=0 && d<=21 ? h('span',{class:'soon'}, d===0?'aujourd’hui':'J−'+d) : (d<0?' · passé':'')),
+      h('div',{class:'tthemes'}, THEMES[t].join(' · ')),
+      h('div',{class:'bar',title:'Questions réussies à la dernière tentative'}, h('i',{style:'width:'+pct(m.ok,m.total)+'%'})),
+      h('div',{class:'tmeta num'}, h('span',null,ids.length+' questions'), h('span',null, pct(m.ok,m.total)+' % maîtrisé'))
+    ));
+  });
+  app.append(h('section',{class:'block'},
+    h('div',{class:'block-head'}, h('h2',null,'Parties à réviser'),
+      h('button',{class:'linkbtn',id:'all-tests',onclick:()=>{ setup.tests=TESTS.map((_,i)=>i); setup.themes=THEMES.flat(); persist(); renderSetup(); }},'Tout sélectionner')),
+    tWrap));
+
+  // themes
+  const activeThemes = setup.tests.flatMap(t=>THEMES[t]);
+  const chips = h('div',{class:'chips'});
+  activeThemes.forEach(th=>{
+    const on = setup.themes.includes(th);
+    const n = Q.filter(q=>q.th===th && setup.types.includes(q.ty)).length;
+    chips.append(h('button',{class:'chip',id:'th-'+slug(th),'aria-pressed':String(on),onclick:()=>{
+      setup.themes = on ? setup.themes.filter(x=>x!==th) : setup.themes.concat(th); persist(); renderSetup(); }},
+      th, h('small',{class:'num'},n)));
+  });
+  const allOn = activeThemes.every(th=>setup.themes.includes(th));
+  app.append(h('section',{class:'block'},
+    h('div',{class:'block-head'}, h('h2',null,'Thèmes'),
+      activeThemes.length ? h('button',{class:'linkbtn',id:'toggle-themes',onclick:()=>{
+        if(allOn) setup.themes = setup.themes.filter(th=>!activeThemes.includes(th));
+        else activeThemes.forEach(th=>{ if(!setup.themes.includes(th)) setup.themes.push(th); });
+        persist(); renderSetup(); }}, allOn?'Tout désélectionner':'Tout sélectionner') : null),
+    activeThemes.length ? chips : h('p',{class:'hint'},'Choisis au moins un test pour voir ses thèmes.')));
+
+  // types
+  const tChips = h('div',{class:'chips'});
+  TYPES.forEach(ty=>{
+    const on = setup.types.includes(ty);
+    const n = Q.filter(q=>q.ty===ty && setup.tests.includes(q.t) && setup.themes.includes(q.th)).length;
+    if(!n) return;
+    tChips.append(h('button',{class:'chip',id:'ty-'+slug(ty),'aria-pressed':String(on),onclick:()=>{
+      setup.types = on ? setup.types.filter(x=>x!==ty) : setup.types.concat(ty); persist(); renderSetup(); }},
+      tyLabel(ty), h('small',{class:'num'},n)));
+  });
+  app.append(h('section',{class:'block'}, h('h2',null,'Types de questions'), tChips));
+
+  // count + mode
+  const avail = pool().length;
+  const counts = [10,20,40,0];
+  const segCount = h('div',{class:'seg',role:'group','aria-label':'Nombre de questions'});
+  counts.forEach(c=>segCount.append(h('button',{id:'count-'+c,'aria-pressed':String(setup.count===c),onclick:()=>{setup.count=c;persist();renderSetup();}}, c? String(c) : 'Toutes ('+avail+')')));
+  const segMode = h('div',{class:'seg',role:'group','aria-label':'Mode'});
+  [['train','Entraînement'],['exam','Examen blanc'],['cards','Flashcards']].forEach(([k,l])=>segMode.append(h('button',{id:'mode-'+k,'aria-pressed':String(setup.mode===k),onclick:()=>{setup.mode=k;persist();renderSetup();}},l)));
+  app.append(h('section',{class:'block'},
+    h('div',{class:'opts-row'},
+      h('div',null, h('h2',null,'Nombre'), segCount),
+      h('div',null, h('h2',null,'Mode'), segMode)),
+    h('p',{class:'hint'}, setup.mode==='train' ? 'Correction et explication après chaque réponse.' : setup.mode==='exam' ? 'Chronomètre, aucune correction avant la fin, comme le jour du test.' : 'Lis la carte, cherche la réponse de tête, retourne-la. Les cartes « À revoir » reviennent en fin de série.')));
+
+  const n = setup.count ? Math.min(setup.count, avail) : avail;
+  const wrong = wrongIds();
+  app.append(h('div',{class:'cta'},
+    h('button',{class:'btn',id:'start',disabled:!n,onclick:()=>startQuiz(shuffle(pool()).slice(0,n).map(q=>q.id), setup.mode)},
+      !n ? 'Aucune question avec ces filtres' : setup.mode==='cards' ? 'Lancer les flashcards · '+n+' carte'+(n>1?'s':'') : 'Lancer le quiz · '+n+' question'+(n>1?'s':'')),
+    h('button',{class:'btn ghost',id:'redo-wrong',disabled:!wrong.length,onclick:()=>startQuiz(shuffle(wrong).slice(0,40),'train')},
+      'Revoir mes erreurs ('+wrong.length+')')
+  ));
+
+  // progress table
+  const tb = h('tbody');
+  TESTS.forEach((T,t)=>{
+    tb.append(h('tr',{class:'tlabel'}, h('td',{colspan:'4'}, T.name+' · '+T.label)));
+    THEMES[t].forEach(th=>{
+      const ids = idsWhere(q=>q.th===th); const m = mastery(ids);
+      tb.append(h('tr',null,
+        h('td',null,th),
+        h('td',{class:'r num muted'}, m.seen+' / '+m.total),
+        h('td',{class:'r num'}, m.seen ? pct(m.ok,m.seen)+' %' : '—'),
+        h('td',{class:'hide-sm'}, h('span',{class:'bar'}, h('i',{style:'width:'+pct(m.ok,m.total)+'%'})))
+      ));
+    });
+  });
+  const totalM = mastery(Q.map(q=>q.id));
+  app.append(h('section',{class:'block'},
+    h('div',{class:'block-head'}, h('h2',null,'Ma progression'),
+      h('span',{class:'hint num'}, totalM.ok+' questions maîtrisées sur '+Q.length)),
+    h('div',{class:'prog'}, h('table',null,
+      h('thead',null,h('tr',null,h('th',null,'Thème'),h('th',{class:'r'},'Vues'),h('th',{class:'r'},'Réussite'),h('th',{class:'hide-sm'},'Maîtrise'))),
+      tb)),
+    confirmReset
+      ? h('div',{class:'confirm'}, 'Effacer toute ta progression sur ce navigateur ?',
+          h('button',{class:'btn small',id:'reset-yes',style:'background:var(--bad);color:var(--sheet)',onclick:()=>{progress={};save(KEY_P,progress);resetAt=Date.now();save('bilan.resetAt.v1',resetAt);confirmReset=false;renderSetup();flush();}},'Effacer'),
+          h('button',{class:'btn small ghost',id:'reset-no',onclick:()=>{confirmReset=false;renderSetup();}},'Annuler'))
+      : h('div',{class:'progfoot'}, h('button',{class:'linkbtn',id:'reset',onclick:()=>{confirmReset=true;renderSetup();}},'Réinitialiser ma progression'),
+          h('div',{class:'cta'},
+            h('button',{class:'btn small ghost',id:'export',onclick:exportProgress},'Exporter ma progression'),
+            h('label',{class:'btn small ghost',for:'import-file',tabindex:'0',onkeydown:e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); document.getElementById('import-file').click(); } }},'Importer une sauvegarde'),
+            h('input',{type:'file',id:'import-file',accept:'.json,application/json',hidden:true,onchange:e=>{ const f=e.target.files[0]; if(f) importProgress(f); e.target.value=''; }}))),
+    ioMsg ? h('p',{class:'sync sync-ok',role:'status'}, ioMsg) : null
+  ));
+
+  app.append(h('p',{class:'foot'},
+    'Questions tirées du Mémo Bilan : gestes et transmission (32 pages), chacune avec sa page et sa source. Les résultats de calcul ont été recalculés ; en cas de doute, vérifie avec le corrigé. ',
+    '« Maîtrisé » = réussie à la dernière tentative. Ta progression est enregistrée dans ce navigateur : exporte-la de temps en temps pour la garder à l’abri ou la passer sur un autre appareil.'));
+}
+function slug(s){ return s.normalize('NFD').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').toLowerCase(); }
+function persist(){ save(KEY_S,setup); scheduleSync(); }
+
+/* ---------- QUIZ ---------- */
+function startQuiz(ids, mode){
+  if(mode==='cards') return startCards(ids);
+  confirmQuit=false; deck=null;
+  quiz = {
+    ids, mode, i:0, start:Date.now(),
+    order: ids.map(id=>{ const n=BY_ID[id].o.length; const base=[...Array(n).keys()]; return n>2?shuffle(base):base; }),
+    chosen: ids.map(()=>null),  // original option index
+    locked: ids.map(()=>false)
+  };
+  if(mode==='exam') startTimer();
+  renderQuiz(); window.scrollTo(0,0);
+}
+function startTimer(){ stopTimer(); timerId=setInterval(()=>{ const el=document.getElementById('clock'); if(el&&quiz) el.textContent=fmtTime(Math.floor((Date.now()-quiz.start)/1000)); },1000); }
+function stopTimer(){ if(timerId){clearInterval(timerId); timerId=null;} }
+
+function choose(k){
+  const qi=quiz.i; if(quiz.locked[qi]) return;
+  const orig = quiz.order[qi][k]; if(orig==null) return;
+  quiz.chosen[qi]=orig;
+  if(quiz.mode==='train'){
+    quiz.locked[qi]=true;
+    record(quiz.ids[qi], orig===BY_ID[quiz.ids[qi]].a);
+  }
+  renderQuiz();
+  if(quiz.mode==='train'){ const nb=document.getElementById('next'); if(nb) nb.focus({preventScroll:true}); }
+}
+function next(){
+  const qi=quiz.i;
+  if(quiz.chosen[qi]==null) return;
+  if(quiz.mode==='exam') quiz.locked[qi]=true;
+  if(qi+1>=quiz.ids.length) return finish();
+  quiz.i++; renderQuiz(); window.scrollTo({top:0});
+}
+function prev(){ if(quiz.mode==='exam' && quiz.i>0){ quiz.i--; quiz.locked[quiz.i]=false; renderQuiz(); } }
+
+function finish(){
+  stopTimer();
+  const secs = Math.floor((Date.now()-quiz.start)/1000);
+  const items = quiz.ids.map((id,i)=>({q:BY_ID[id], chosen:quiz.chosen[i]})).filter(x=>x.chosen!=null);
+  if(quiz.mode==='exam') items.forEach(x=>record(x.q.id, x.chosen===x.q.a));
+  lastResult = {items, secs, mode:quiz.mode, planned:quiz.ids.length};
+  quiz=null; renderResults(); window.scrollTo(0,0);
+}
+
+function renderQuiz(){
+  app.replaceChildren();
+  const qi=quiz.i, q=BY_ID[quiz.ids[qi]], N=quiz.ids.length;
+  const answered = quiz.chosen.filter(c=>c!=null).length;
+  let good=0, bad=0;
+  quiz.ids.forEach((id,i)=>{ if(quiz.locked[i] && quiz.mode==='train'){ if(quiz.chosen[i]===BY_ID[id].a) good++; else bad++; } });
+
+  // progress track
+  const track = h('div',{class:'track','aria-hidden':'true'});
+  if(quiz.mode==='train'){
+    track.append(h('i',{style:'width:'+(100*good/N)+'%;background:var(--ok)'}), h('i',{style:'width:'+(100*bad/N)+'%;background:var(--bad)'}));
+  } else track.append(h('i',{style:'width:'+(100*answered/N)+'%;background:var(--ink)'}));
+
+  app.append(h('div',{class:'qbar'},
+    h('div',{class:'row'},
+      h('div',{class:'stats'},
+        h('span',{class:'num'}, 'Question ', h('b',null,(qi+1)+' / '+N)),
+        quiz.mode==='train'
+          ? h('span',{class:'num'}, h('b',{style:'color:var(--ok)'},good), ' juste'+(good>1?'s':''), ' · ', h('b',{style:'color:var(--bad)'},bad), ' faute'+(bad>1?'s':''))
+          : h('span',{class:'num'}, 'Examen blanc · ', h('b',{id:'clock'}, fmtTime(Math.floor((Date.now()-quiz.start)/1000))))
+      ),
+      confirmQuit
+        ? h('div',{class:'stats'}, 'Arrêter ?',
+            h('button',{class:'btn small',id:'quit-yes',onclick:()=>{confirmQuit=false; answered?finish():(quiz=null,renderSetup());}}, answered?'Voir le bilan':'Quitter'),
+            h('button',{class:'btn small ghost',id:'quit-no',onclick:()=>{confirmQuit=false;renderQuiz();}},'Continuer'))
+        : h('button',{class:'btn small ghost',id:'quit',onclick:()=>{confirmQuit=true;renderQuiz();}},'Arrêter')
+    ),
+    track
+  ));
+
+  const locked = quiz.locked[qi] && quiz.mode==='train';
+  const chosen = quiz.chosen[qi];
+  const list = h('ul',{class:'answers'});
+  quiz.order[qi].forEach((orig,k)=>{
+    let cls='ans';
+    if(locked){
+      if(orig===q.a) cls+=' ok';
+      else if(orig===chosen) cls+=' bad';
+      else cls+=' dim';
+    } else if(orig===chosen) cls+=' sel';
+    list.append(h('li',null, h('button',{class:cls,id:'opt-'+k,disabled:locked,onclick:()=>choose(k)},
+      h('span',{class:'oval'},LETTERS[k]), h('span',{class:'txt'},q.o[orig]))));
+  });
+
+  let fb=null;
+  if(locked){
+    const ok = chosen===q.a;
+    const corrLetter = LETTERS[quiz.order[qi].indexOf(q.a)];
+    fb = h('div',{class:'feedback '+(ok?'ok':'bad'),role:'status'},
+      h('strong',null, ok?'Bonne réponse':'Réponse : '+corrLetter+' — '+q.o[q.a]),
+      q.e ? h('span',null,q.e) : null,
+      q.s ? h('span',{class:'src'}, q.s) : null);
+  }
+
+  const last = qi+1>=N;
+  app.append(h('article',{class:'sheet'},
+    h('div',{class:'qmeta'}, h('span',{class:'tag'},q.th), h('span',{class:'tag'},tyLabel(q.ty)), h('span',{class:'tag id'},q.id)),
+    h('p',{class:'qtext'}, q.q),
+    list, fb,
+    h('div',{class:'qnav'},
+      h('span',{class:'hint hide-sm'}, h('span',{class:'kbd'},'A'),'–',h('span',{class:'kbd'},'D'),' pour répondre, ',h('span',{class:'kbd'},'Entrée'),' pour continuer'),
+      h('div',{class:'cta'},
+        quiz.mode==='exam' && qi>0 ? h('button',{class:'btn ghost',id:'prev',onclick:prev},'Précédente') : null,
+        h('button',{class:'btn',id:'next',disabled:chosen==null,onclick:next}, last ? 'Voir le bilan' : 'Suivante'))
+    )
+  ));
+}
+
+/* ---------- RESULTS ---------- */
+function renderResults(){
+  app.replaceChildren();
+  const r = lastResult, items=r.items;
+  const ok = items.filter(x=>x.chosen===x.q.a).length, n=items.length, p=pct(ok,n);
+  const verdict = p>=90?'Excellent, ces thèmes sont acquis.' : p>=75?'Solide. Revois les quelques erreurs ci-dessous.' : p>=50?'En bonne voie. Refais les erreurs puis relance un quiz sur les thèmes les plus faibles.' : 'À retravailler : relis dans le mémo les thèmes en rouge, puis refais les erreurs.';
+
+  app.append(h('header',{class:'top'},
+    h('div',{class:'lead'},
+      h('span',{class:'eyebrow'}, r.mode==='exam'?'Bilan · examen blanc':'Bilan · entraînement'),
+      h('h1',null,'Ton score'))));
+
+  app.append(h('section',{class:'block'},
+    h('div',{class:'score'},
+      h('div',{class:'big num'}, p, h('small',null,' %')),
+      h('div',{class:'kv'}, h('span',null,'Bonnes réponses'), h('b',{class:'num'}, ok+' / '+n)),
+      h('div',{class:'kv'}, h('span',null,'Durée'), h('b',{class:'num'}, fmtTime(r.secs))),
+      n<r.planned ? h('div',{class:'kv'}, h('span',null,'Non répondues'), h('b',{class:'num'}, r.planned-n)) : null),
+    h('p',{class:'verdict'}, verdict)));
+
+  // per theme
+  const by = {};
+  items.forEach(x=>{ const t=by[x.q.th]||(by[x.q.th]={n:0,ok:0}); t.n++; if(x.chosen===x.q.a) t.ok++; });
+  const rows = Object.entries(by).sort((a,b)=>a[1].ok/a[1].n - b[1].ok/b[1].n);
+  app.append(h('section',{class:'block'}, h('h2',null,'Par thème'),
+    h('div',{class:'themes-res'}, rows.map(([th,v])=>{
+      const pp=pct(v.ok,v.n), col = pp>=75?'var(--ok)':pp>=50?'var(--mark)':'var(--bad)';
+      return h('div',{class:'tres'}, h('span',null,th), h('div',{class:'bar'},h('i',{style:'width:'+pp+'%;background:'+col})), h('span',{class:'r num'}, v.ok+'/'+v.n));
+    }))));
+
+  const wrong = items.filter(x=>x.chosen!==x.q.a);
+  app.append(h('div',{class:'cta'},
+    wrong.length ? h('button',{class:'btn',id:'redo',onclick:()=>startQuiz(shuffle(wrong.map(x=>x.q.id)),'train')}, 'Refaire mes '+wrong.length+' erreur'+(wrong.length>1?'s':'')) : null,
+    h('button',{class:wrong.length?'btn ghost':'btn',id:'again',onclick:renderSetup}, 'Nouveau quiz')));
+
+  app.append(h('section',{class:'block'}, h('h2',null, wrong.length?'Corrections':'Corrections'),
+    wrong.length ? h('div',{class:'mistakes'}, wrong.map(x=>h('div',{class:'mk'},
+      h('div',{class:'qmeta'}, h('span',{class:'tag'},x.q.th), h('span',{class:'tag id'},x.q.id)),
+      h('p',{class:'q'}, x.q.q),
+      h('div',{class:'line'}, h('b',null,'Ta réponse'), h('span',{class:'yours'}, x.q.o[x.chosen])),
+      h('div',{class:'line'}, h('b',null,'Correct'), h('span',{class:'good'}, x.q.o[x.q.a])),
+      x.q.e ? h('p',{class:'muted'}, x.q.e) : null
+    ))) : h('p',{class:'empty'}, 'Aucune erreur sur ce quiz.')));
+}
+
+/* ---------- FLASHCARDS ---------- */
+function cardFace(q){
+  let m = q.q.match(/^Que signifie (?:l'adverbe )?« (.+) » \?$/);
+  if(m) return {label:'Traduis en français', term:m[1]};
+  m = q.q.match(/^Comment dit-on « (.+) » \?$/);
+  if(m) return {label:'Traduis en anglais', term:m[1]};
+  return {label: 'Trouve la réponse', term:q.q};
+}
+function startCards(ids){
+  confirmQuit=false; quiz=null; stopTimer();
+  deck = {queue:ids.slice(), total:ids.length, i:0, flipped:false, hint:false, first:{}, again:new Set(), start:Date.now()};
+  renderCards(); window.scrollTo(0,0);
+}
+function flipCard(){
+  if(!deck || deck.flipped) return;
+  deck.flipped = true;
+  const fc = document.getElementById('fc'); if(fc) fc.classList.add('flipped');
+  renderCardActions();
+  const k = document.getElementById('knew'); if(k) k.focus({preventScroll:true});
+}
+function grade(knew){
+  if(!deck || !deck.flipped) return;
+  const id = deck.queue[deck.i];
+  record(id, knew);
+  if(!(id in deck.first)) deck.first[id] = knew;
+  if(!knew){ deck.again.add(id); deck.queue.push(id); }
+  deck.i++; deck.flipped=false; deck.hint=false;
+  if(deck.i>=deck.queue.length) return finishCards();
+  renderCards();
+}
+function renderCards(){
+  app.replaceChildren();
+  const q = BY_ID[deck.queue[deck.i]], face = cardFace(q);
+  const left = deck.queue.length - deck.i;
+  const known = Object.values(deck.first).filter(Boolean).length;
+  const graded = Object.keys(deck.first).length;
+  app.append(h('div',{class:'qbar'},
+    h('div',{class:'row'},
+      h('div',{class:'stats'},
+        h('span',{class:'num'}, 'Flashcards · ', h('b',null, left+' restante'+(left>1?'s':''))),
+        h('span',{class:'num'}, h('b',{style:'color:var(--ok)'},known), ' sue'+(known>1?'s':''), ' · ', h('b',{style:'color:var(--bad)'},deck.again.size), ' à revoir')),
+      confirmQuit
+        ? h('div',{class:'stats'}, 'Arrêter ?',
+            h('button',{class:'btn small',id:'quit-yes',onclick:()=>{confirmQuit=false; graded?finishCards():renderSetup();}}, graded?'Voir le bilan':'Quitter'),
+            h('button',{class:'btn small ghost',id:'quit-no',onclick:()=>{confirmQuit=false;renderCards();}},'Continuer'))
+        : h('button',{class:'btn small ghost',id:'quit',onclick:()=>{confirmQuit=true;renderCards();}},'Arrêter')),
+    h('div',{class:'track','aria-hidden':'true'}, h('i',{style:'width:'+(100*deck.i/deck.queue.length)+'%;background:var(--ink)'}))
+  ));
+  const repeat = deck.first[q.id]===false;
+  const meta = ()=>h('div',{class:'qmeta'}, h('span',{class:'tag'},q.th), h('span',{class:'tag'},tyLabel(q.ty)), repeat?h('span',{class:'tag',style:'background:var(--bad-bg);color:var(--bad)'},'À revoir'):null);
+  const front = h('div',{class:'fc-face fc-front'},
+    meta(),
+    h('div',{class:'fc-mid'}, h('span',{class:'eyebrow'},face.label), h('p',{class:'fc-term'+(face.term.length>48?' long':'')}, face.term)),
+    h('div',{class:'fc-foot'}, h('span',null,'Touche la carte pour la retourner'), h('span',{class:'tag id'},q.id)));
+  const ans = q.o[q.a];
+  const back = h('div',{class:'fc-face fc-back','aria-hidden':'true'},
+    meta(),
+    h('div',{class:'fc-mid'},
+      h('span',{class:'eyebrow'},'Réponse'),
+      h('p',{class:'fc-term'+(ans.length>48?' long':'')}, h('span',{class:'hl'},ans)),
+      face.term!==q.q ? null : h('p',{class:'fc-ctx'}, q.q),
+      q.e ? h('p',{class:'fc-expl'}, q.e) : null),
+    h('div',{class:'fc-foot'}, h('span',null,q.s||''), h('span',{class:'tag id'},q.id)));
+  const inner = h('div',{class:'fc-inner',id:'card',role:'button',tabindex:'0','aria-label':'Retourner la carte',onclick:flipCard}, front, back);
+  app.append(h('div',{class:'fc'+(deck.flipped?' flipped':''),id:'fc'}, inner));
+  app.append(h('div',{class:'fc-actions',id:'fc-actions'}));
+  renderCardActions();
+}
+function renderCardActions(){
+  const box = document.getElementById('fc-actions'); if(!box) return;
+  const q = BY_ID[deck.queue[deck.i]];
+  box.replaceChildren();
+  const back = document.querySelector('.fc-back'), front = document.querySelector('.fc-front');
+  if(back) back.setAttribute('aria-hidden', String(!deck.flipped));
+  if(front) front.setAttribute('aria-hidden', String(deck.flipped));
+  if(deck.flipped){
+    box.append(h('div',{class:'fc-grade'},
+      h('button',{class:'btn again',id:'again-card',onclick:()=>grade(false)}, 'À revoir', h('span',{class:'kbd hide-sm'},'←')),
+      h('button',{class:'btn knew',id:'knew',onclick:()=>grade(true)}, 'Je savais', h('span',{class:'kbd hide-sm'},'→'))));
+  } else {
+    const hasChoices = !cardFace(q).label.startsWith('Traduis');
+    box.append(
+      h('button',{class:'btn',id:'flip',onclick:flipCard}, 'Retourner la carte', h('span',{class:'kbd hide-sm'},'Espace')),
+      ...(hasChoices ? [deck.hint
+        ? h('p',{class:'hintline'}, 'Propositions : ', h('b',null, q.o.join(' · ')))
+        : h('button',{class:'linkbtn',id:'hint',onclick:()=>{deck.hint=true;renderCardActions();}}, 'Indice : voir les propositions')] : []));
+  }
+}
+function finishCards(){
+  const d = deck; deck = null;
+  app.replaceChildren();
+  const ids = Object.keys(d.first);
+  const known = ids.filter(id=>d.first[id]).length;
+  const again = [...d.again];
+  app.append(h('header',{class:'top'}, h('div',{class:'lead'},
+    h('span',{class:'eyebrow'},'Bilan · flashcards'), h('h1',null,'Série terminée'))));
+  app.append(h('section',{class:'block'},
+    h('div',{class:'score'},
+      h('div',{class:'big num'}, known, h('small',null,' / '+ids.length)),
+      h('div',{class:'kv'}, h('span',null,'Sues du premier coup'), h('b',{class:'num'}, pct(known,ids.length)+' %')),
+      h('div',{class:'kv'}, h('span',null,'À revoir'), h('b',{class:'num'}, again.length)),
+      h('div',{class:'kv'}, h('span',null,'Durée'), h('b',{class:'num'}, fmtTime(Math.floor((Date.now()-d.start)/1000))))),
+    h('p',{class:'verdict'}, again.length ? 'Les cartes ratées sont revenues jusqu’à ce que tu les saches. Teste-les maintenant en quiz pour vérifier qu’elles sont acquises.' : 'Tout su du premier coup.')));
+  app.append(h('div',{class:'cta'},
+    again.length ? h('button',{class:'btn',id:'cards-again',onclick:()=>startCards(shuffle(again))}, 'Revoir ces '+again.length+' cartes') : null,
+    again.length ? h('button',{class:'btn ghost',id:'cards-quiz',onclick:()=>startQuiz(shuffle(again),'train')}, 'Les tester en quiz') : null,
+    h('button',{class:again.length?'btn ghost':'btn',id:'cards-new',onclick:renderSetup}, 'Nouvelle série')));
+  if(again.length) app.append(h('section',{class:'block'}, h('h2',null,'Cartes à revoir'),
+    h('div',{class:'mistakes'}, again.map(id=>{ const q=BY_ID[id], f=cardFace(q); return h('div',{class:'mk'},
+      h('div',{class:'qmeta'}, h('span',{class:'tag'},q.th), h('span',{class:'tag id'},q.id)),
+      h('p',{class:'q'}, f.term),
+      h('div',{class:'line'}, h('b',null,'Réponse'), h('span',{class:'good'}, q.o[q.a])),
+      q.e ? h('p',{class:'muted'}, q.e) : null); }))));
+  window.scrollTo(0,0);
+}
+
+/* ---------- keyboard ---------- */
+document.addEventListener('keydown', e=>{
+  if(deck && !e.ctrlKey && !e.metaKey && !e.altKey){
+    const k = e.key, onBtn = document.activeElement && document.activeElement.tagName==='BUTTON';
+    if(!deck.flipped && (k===' ' || k==='Enter')){ if(onBtn) return; e.preventDefault(); flipCard(); }
+    else if(deck.flipped && (k==='ArrowRight' || k==='2')){ e.preventDefault(); grade(true); }
+    else if(deck.flipped && (k==='ArrowLeft' || k==='1')){ e.preventDefault(); grade(false); }
+    return;
+  }
+  if(!quiz || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  let idx = 'abcd'.indexOf(k); if(idx<0) idx='1234'.indexOf(k);
+  if(idx>=0 && k.length===1){ e.preventDefault(); choose(idx); return; }
+  if(k==='enter' || k==='arrowright'){ if(k==='enter' && document.activeElement && document.activeElement.tagName==='BUTTON') return; e.preventDefault(); next(); }
+  if(k==='arrowleft'){ prev(); }
+});
+
+renderSetup();
+try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+})();
+</script>
+</body>
+</html>
