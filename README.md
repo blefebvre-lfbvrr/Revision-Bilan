@@ -1,6 +1,6 @@
 # Révisions Bilan
 
-Site de révision du Mémo Bilan : gestes et transmission (Manœuvre du 29 déc. · 19h30) : 110 questions, 11 parties.
+Site de révision du Mémo Bilan : gestes et transmission (Manœuvre du 29 déc. · 19h30) : 122 questions, 12 parties.
 
 **Ouvrir le site :** https://blefebvre-lfbvrr.github.io/Revision-Bilan/
 
